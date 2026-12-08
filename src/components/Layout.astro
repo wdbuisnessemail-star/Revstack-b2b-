@@ -1,0 +1,326 @@
+---
+const { title, description } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <style is:global>
+    :root {
+      --bg-canvas: #FAF7F2;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #F2ECE1;
+      --bg-deep: #14211D;
+      --text-primary: #1A1D1B;
+      --text-secondary: #525854;
+      --brand-emerald: #0F6E56;
+      --brand-emerald-dark: #0A5240;
+      --brand-amber: #D97724;
+      --border-subtle: #E2DBD0;
+      --shadow-soft: 0 10px 30px rgba(20, 33, 29, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand-emerald); }
+
+    /* Top Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: -0.03em;
+    }
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--bg-tint);
+      color: var(--brand-emerald);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+    }
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+    .desktop-nav a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: color 0.15s;
+    }
+    .desktop-nav a:hover { color: var(--brand-emerald); }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .btn-primary {
+      background: var(--brand-emerald);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      transition: background 0.15s;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--brand-emerald-dark); }
+    .btn-amber {
+      background: var(--brand-amber);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .menu-toggle {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      font-size: 1.35rem;
+      cursor: pointer;
+      color: var(--text-primary);
+      padding: 0.35rem 0.65rem;
+      line-height: 1;
+    }
+
+    @media (max-width: 860px) {
+      .desktop-nav { display: none; }
+    }
+
+    /* Drawer Navigation */
+    .nav-drawer {
+      display: none;
+      background: var(--bg-tint);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.25rem 1.5rem;
+    }
+    .nav-drawer.open { display: block; }
+    .drawer-grid {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+    .drawer-grid a {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .drawer-grid a:hover {
+      border-color: var(--brand-emerald);
+      color: var(--brand-emerald);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-deep);
+      color: #E5ECE8;
+      margin-top: 5rem;
+      padding: 4rem 1.5rem 2.5rem 1.5rem;
+    }
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    @media (max-width: 820px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #FFFFFF;
+      margin-bottom: 0.85rem;
+    }
+    .footer-desc {
+      color: #A9B8B2;
+      font-size: 0.94rem;
+      max-width: 340px;
+      margin: 0;
+    }
+    .footer-col h4 {
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 1rem 0;
+    }
+    .footer-col a {
+      display: block;
+      color: #C3D0CB;
+      text-decoration: none;
+      font-size: 0.92rem;
+      margin-bottom: 0.6rem;
+    }
+    .footer-col a:hover { color: #FFFFFF; }
+    .footer-bottom {
+      max-width: 1220px;
+      margin: 1.75rem auto 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: #93A39D;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand-logo">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+          <rect x="2" y="2" width="32" height="32" rx="9" fill="#0F6E56"/>
+          <path d="M10 12H26V16H14V20H23V24H10V12Z" fill="#FAF7F2"/>
+          <circle cx="25" cy="22" r="3" fill="#D97724"/>
+        </svg>
+        <span>LedgerStack</span>
+        <span class="brand-tag">B2B Research</span>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="/#directory">All Benchmarks</a>
+        <a href="/?type=VS+Comparison#directory">Head-to-Head VS</a>
+        <a href="/?type=Alternatives#directory">Alternatives</a>
+        <a href="/about/">Methodology</a>
+        <a href="/faq/">Buyer FAQ</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="/contact/" class="btn-primary">Request Review</a>
+        <button class="menu-toggle" id="menuBtn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+
+    <div class="nav-drawer" id="navDrawer">
+      <div class="drawer-grid">
+        <a href="/">Home Directory</a>
+        <a href="/?type=VS+Comparison#directory">VS Comparisons</a>
+        <a href="/?type=Alternatives#directory">Software Alternatives</a>
+        <a href="/?type=Best-For+Guide#directory">Best-For Buyer Guides</a>
+        <a href="/?type=Pricing+Audit#directory">Pricing & ROI Audits</a>
+        <a href="/about/">About & Methodology</a>
+        <a href="/faq/">Buyer FAQ</a>
+        <a href="/contact/">Contact Editorial Team</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="#0F6E56"/>
+            <path d="M10 12H26V16H14V20H23V24H10V12Z" fill="#FAF7F2"/>
+            <circle cx="25" cy="22" r="3" fill="#D97724"/>
+          </svg>
+          <span>LedgerStack</span>
+        </div>
+        <p class="footer-desc">Independent B2B software benchmarks, verified seat-pricing audits, and side-by-side workflow evaluations for modern revenue and operations teams.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <a href="/?type=VS+Comparison#directory">VS Comparisons</a>
+        <a href="/?type=Alternatives#directory">Software Alternatives</a>
+        <a href="/?type=Best-For+Guide#directory">Best-For Guides</a>
+        <a href="/?type=Pricing+Audit#directory">Pricing Audits</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Publication</h4>
+        <a href="/about/">About LedgerStack</a>
+        <a href="/faq/">Buyer FAQ</a>
+        <a href="/contact/">Submit a Software</a>
+        <a href="/sitemap-index.xml">XML Sitemap</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Coverage</h4>
+        <a href="/#directory">CRM & Sales Platforms</a>
+        <a href="/#directory">Outbound & Cold Email</a>
+        <a href="/#directory">Data Enrichment</a>
+        <a href="/#directory">Revenue Operations</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 LedgerStack B2B Research. All rights reserved.</span>
+      <span>Independent SaaS Pricing & Workflow Intelligence</span>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('navDrawer');
+    btn?.addEventListener('click', () => {
+      drawer?.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
