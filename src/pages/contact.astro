@@ -1,0 +1,63 @@
+---
+import Layout from '../components/Layout.astro';
+---
+<Layout
+  title="Contact LedgerStack — Submit a Tool or Editorial Inquiry"
+  description="Reach the LedgerStack editorial team to submit pricing updates, request head-to-head software comparisons, or inquire about partnerships."
+>
+  <div style="max-width:760px; margin:0 auto; padding:3.5rem 1.5rem;">
+    <span style="display:inline-block; background:#E4EFEA; color:#0F6E56; font-weight:700; font-size:0.82rem; padding:0.3rem 0.75rem; border-radius:999px; margin-bottom:1rem;">Editorial & Research Desk</span>
+    <h1 style="font-size:2.35rem; margin:0 0 0.75rem 0;">Contact LedgerStack</h1>
+    <p style="color:#525854; font-size:1.06rem; margin-bottom:2rem;">Have a pricing correction, new software submission, or partnership inquiry? Complete the form below and your message will be routed directly to our editorial inbox.</p>
+
+    <div id="successBanner" style="display:none; background:#E4EFEA; border:1px solid #0F6E56; color:#0A5240; padding:1rem 1.25rem; border-radius:10px; margin-bottom:1.5rem; font-weight:600;">
+      Thank you! Your message has been sent to our editorial team.
+    </div>
+
+    <form id="contactForm" action="https://formsubmit.co/wdbuisnessemail@gmail.com" method="POST" style="background:#FFFFFF; border:1px solid #E2DBD0; padding:2rem; border-radius:14px; box-shadow:0 10px 30px rgba(20,33,29,0.05);">
+      <input type="hidden" name="_subject" value="New Inquiry — LedgerStack B2B" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_next" id="nextUrl" value="" />
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-bottom:1rem;">
+        <div>
+          <label style="display:block; font-weight:600; font-size:0.92rem; margin-bottom:0.35rem;">Full Name *</label>
+          <input type="text" name="name" required placeholder="Alex Morgan" style="width:100%; padding:0.8rem; border:1px solid #E2DBD0; border-radius:8px; font-size:0.95rem;" />
+        </div>
+        <div>
+          <label style="display:block; font-weight:600; font-size:0.92rem; margin-bottom:0.35rem;">Work Email *</label>
+          <input type="email" name="email" required placeholder="alex@company.com" style="width:100%; padding:0.8rem; border:1px solid #E2DBD0; border-radius:8px; font-size:0.95rem;" />
+        </div>
+      </div>
+
+      <div style="margin-bottom:1rem;">
+        <label style="display:block; font-weight:600; font-size:0.92rem; margin-bottom:0.35rem;">Inquiry Topic</label>
+        <select name="topic" style="width:100%; padding:0.8rem; border:1px solid #E2DBD0; border-radius:8px; font-size:0.95rem; background:#FFFFFF;">
+          <option value="Software Comparison Request">Request a New VS Comparison</option>
+          <option value="Pricing Data Correction">Submit a 2026 Pricing Update</option>
+          <option value="Vendor Listing Submission">Submit a B2B SaaS Product</option>
+          <option value="Partnership / Sponsorship">Partnership or Media Inquiry</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:1.35rem;">
+        <label style="display:block; font-weight:600; font-size:0.92rem; margin-bottom:0.35rem;">Message Details *</label>
+        <textarea name="message" rows="5" required placeholder="Share tool names, official URLs, or details for our analysts..." style="width:100%; padding:0.8rem; border:1px solid #E2DBD0; border-radius:8px; font-size:0.95rem;"></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary" style="font-size:1rem; padding:0.85rem 2rem;">Send Message to Editorial Desk</button>
+    </form>
+  </div>
+
+  <script>
+    const nextInput = document.getElementById('nextUrl');
+    if (nextInput) {
+      nextInput.value = window.location.origin + '/contact/?sent=1';
+    }
+    if (window.location.search.includes('sent=1')) {
+      const banner = document.getElementById('successBanner');
+      if (banner) banner.style.display = 'block';
+    }
+  </script>
+</Layout>
