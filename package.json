@@ -1,0 +1,16 @@
+{
+  "name": "trevnilo",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "astro": "^5.7.0",
+    "pdf-lib": "^1.17.1",
+    "typescript": "^5.7.3"
+  }
+}
