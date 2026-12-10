@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name":"revstack-b2b", 
+  "name":"trevnilo", 
   "compatibility_date": "2026-12-10",
   "pages_build_output_dir": "./dist"
 }
