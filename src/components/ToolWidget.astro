@@ -1,0 +1,60 @@
+---
+const { slug } = Astro.props;
+const labels = {
+  "percentage-calculator":"Percentage Calculator","discount-calculator":"Discount Calculator",
+  "word-counter":"Word & Character Counter","case-converter":"Text Case Converter",
+  "space-cleaner":"Extra Space Cleaner","age-calculator":"Age Calculator",
+  "date-difference":"Date Difference Calculator","reading-time":"Reading Time Estimator",
+  "length-converter":"Length Converter","weight-converter":"Weight Converter",
+  "temperature-converter":"Temperature Converter","salary-converter":"Salary to Hourly Converter",
+  "overtime-calculator":"Overtime Pay Estimator","pdf-merge":"Merge PDF Files"
+};
+const title = labels[slug] || "Online Tool";
+---
+<section class="panel tool" data-tool={slug}>
+  <span class="pill">Free browser tool</span>
+  <h1>{title}</h1>
+  <div id="tool-ui"></div>
+  <p class="muted">Your inputs are processed in your browser for these tools.</p>
+</section>
+<script>
+import { PDFDocument } from "pdf-lib";
+const root = document.querySelector("#tool-ui");
+const slug = document.querySelector("[data-tool]")?.getAttribute("data-tool");
+const field=(label,id,type="number",placeholder="")=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}"></div>`;
+const button=(text="Calculate")=>`<button class="btn" id="run">${text}</button><div class="result" id="result" aria-live="polite">Your result will appear here.</div>`;
+if (!root) {}
+else if (slug==="percentage-calculator") root.innerHTML=field("What percentage?","p")+field("Of what number?","n")+button();
+else if (slug==="discount-calculator") root.innerHTML=field("Original price","price")+field("Discount percentage","discount")+button();
+else if (slug==="word-counter") root.innerHTML=`<div class="field"><label for="text">Enter or paste text</label><textarea id="text"></textarea></div><div class="result" id="result">0 words · 0 characters</div>`;
+else if (slug==="case-converter") root.innerHTML=`<div class="field"><label for="text">Your text</label><textarea id="text"></textarea></div><button class="btn" id="upper">UPPERCASE</button> <button class="btn" id="lower">lowercase</button> <button class="btn" id="title">Title Case</button><div class="field"><textarea id="result" readonly></textarea></div>`;
+else if (slug==="space-cleaner") root.innerHTML=`<div class="field"><label for="text">Your text</label><textarea id="text"></textarea></div><button class="btn" id="run">Clean extra spaces</button><div class="field"><textarea id="result" readonly></textarea></div>`;
+else if (slug==="age-calculator") root.innerHTML=field("Date of birth","dob","date")+button();
+else if (slug==="date-difference") root.innerHTML=field("Start date","start","date")+field("End date","end","date")+button();
+else if (slug==="reading-time") root.innerHTML=`<div class="field"><label for="text">Paste text</label><textarea id="text"></textarea></div><button class="btn" id="run">Estimate reading time</button><div class="result" id="result">Estimated time appears here.</div>`;
+else if (["length-converter","weight-converter","temperature-converter"].includes(slug)) root.innerHTML=field("Value","value")+`<div class="field"><label for="from">From</label><select id="from"></select></div><div class="field"><label for="to">To</label><select id="to"></select></div>`+button("Convert");
+else if (slug==="salary-converter") root.innerHTML=field("Annual salary","salary")+field("Hours per week","hours")+field("Weeks per year","weeks")+button();
+else if (slug==="overtime-calculator") root.innerHTML=field("Hourly rate","rate")+field("Overtime hours","hours")+field("Overtime multiplier","multiplier")+button();
+else if (slug==="pdf-merge") root.innerHTML=`<div class="field"><label for="files">Choose two or more PDF files</label><input id="files" type="file" accept="application/pdf" multiple></div><button class="btn" id="run">Merge PDFs</button><div class="result" id="result">Select PDFs to merge.</div>`;
+const $=id=>document.getElementById(id);
+const num=id=>Number($(id)?.value||0);
+if (slug==="word-counter") $("text").addEventListener("input",()=>{const t=$("text").value.trim();$("result").textContent=`${t?t.split(/\s+/).length:0} words · ${$("text").value.length} characters`;});
+if (slug==="case-converter") { $("upper").onclick=()=>$("result").value=$("text").value.toUpperCase(); $("lower").onclick=()=>$("result").value=$("text").value.toLowerCase(); $("title").onclick=()=>$("result").value=$("text").value.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()); }
+if (slug==="space-cleaner") $("run").onclick=()=>$("result").value=$("text").value.replace(/[ \t]+/g," ").replace(/ *\n */g,"\n").trim();
+if (slug==="reading-time") $("run").onclick=()=>{$("result").textContent=`About ${Math.max(1,Math.ceil($("text").value.trim().split(/\s+/).filter(Boolean).length/200))} minute(s)`;};
+if (slug==="percentage-calculator") $("run").onclick=()=>$("result").textContent=`Result: ${(num("p")/100*num("n")).toLocaleString()}`;
+if (slug==="discount-calculator") $("run").onclick=()=>{const d=num("price")*num("discount")/100;$("result").textContent=`You save ${d.toFixed(2)} · Final price ${(num("price")-d).toFixed(2)}`;};
+if (slug==="age-calculator") $("run").onclick=()=>{const d=new Date($("dob").value);if(isNaN(d))return $("result").textContent="Choose a valid date.";let age=new Date().getFullYear()-d.getFullYear();const m=new Date().getMonth()-d.getMonth();if(m<0||(m===0&&new Date().getDate()<d.getDate()))age--;$("result").textContent=`You are ${age} years old.`;};
+if (slug==="date-difference") $("run").onclick=()=>{const a=new Date($("start").value),b=new Date($("end").value);$("result").textContent=isNaN(a)||isNaN(b)?"Choose both dates.":`${Math.abs(Math.round((b-a)/86400000))} days`;};
+if (slug==="salary-converter") $("run").onclick=()=>{$("result").textContent=`Hourly equivalent: ${(num("salary")/(num("hours")*num("weeks")||1)).toFixed(2)}`;};
+if (slug==="overtime-calculator") $("run").onclick=()=>{$("result").textContent=`Overtime pay: ${(num("rate")*num("hours")*num("multiplier")).toFixed(2)}`;};
+if (["length-converter","weight-converter","temperature-converter"].includes(slug)) {
+ const sets=slug==="length-converter"?{m:1,km:1000,cm:.01,ft:.3048,in:.0254}:slug==="weight-converter"?{kg:1,g:.001,lb:.453592,oz:.0283495}:{C:"C",F:"F",K:"K"};
+ for(const id of ["from","to"]) $(id).innerHTML=Object.keys(sets).map(x=>`<option>${x}</option>`).join("");
+ $("run").onclick=()=>{let v=num("value"),f=$("from").value,t=$("to").value,r;
+ if(slug==="temperature-converter"){let c=f==="C"?v:f==="F"?(v-32)*5/9:v-273.15;r=t==="C"?c:t==="F"?c*9/5+32:c+273.15;}
+ else r=v*sets[f]/sets[t];
+ $("result").textContent=`Result: ${r.toFixed(5)} ${t}`;};
+}
+if (slug==="pdf-merge") $("run").onclick=async()=>{try{const files=[...$("files").files];if(files.length<2)throw Error("Choose at least two PDF files.");const merged=await PDFDocument.create();for(const file of files){const doc=await PDFDocument.load(await file.arrayBuffer());const pages=await merged.copyPages(doc,doc.getPageIndices());pages.forEach(p=>merged.addPage(p));}const bytes=await merged.save();const url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));const a=document.createElement("a");a.href=url;a.download="trevnilo-merged.pdf";a.click();URL.revokeObjectURL(url);$("result").textContent="Merged PDF downloaded.";}catch(e){$("result").textContent=e.message;}};
+</script>
