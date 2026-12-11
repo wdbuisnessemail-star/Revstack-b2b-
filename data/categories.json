@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "calculators",
+    "name": "Calculators",
+    "description": "Quick everyday calculators for percentages, discounts and more."
+  },
+  {
+    "slug": "text-tools",
+    "name": "Text Tools",
+    "description": "Useful tools for writing, editing and counting text."
+  },
+  {
+    "slug": "date-time",
+    "name": "Date & Time",
+    "description": "Calculate ages, date differences and time-related values."
+  },
+  {
+    "slug": "converters",
+    "name": "Converters",
+    "description": "Convert common units of length, weight and temperature."
+  },
+  {
+    "slug": "finance",
+    "name": "Finance Tools",
+    "description": "Simple salary and overtime calculations."
+  },
+  {
+    "slug": "pdf-tools",
+    "name": "PDF Tools",
+    "description": "Browser-based PDF utilities that help you work with documents."
+  }
+]

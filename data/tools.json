@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "percentage-calculator",
+    "name": "Percentage Calculator",
+    "description": "Calculate percentages, percentage increases and decreases.",
+    "category": "calculators"
+  },
+  {
+    "slug": "discount-calculator",
+    "name": "Discount Calculator",
+    "description": "Calculate sale prices and savings after a discount.",
+    "category": "calculators"
+  },
+  {
+    "slug": "word-counter",
+    "name": "Word Counter",
+    "description": "Count words, characters, sentences and paragraphs.",
+    "category": "text-tools"
+  },
+  {
+    "slug": "case-converter",
+    "name": "Case Converter",
+    "description": "Convert text to uppercase, lowercase, title case and sentence case.",
+    "category": "text-tools"
+  },
+  {
+    "slug": "space-cleaner",
+    "name": "Space Cleaner",
+    "description": "Remove extra spaces and clean pasted text.",
+    "category": "text-tools"
+  },
+  {
+    "slug": "age-calculator",
+    "name": "Age Calculator",
+    "description": "Calculate age in years, months and days.",
+    "category": "date-time"
+  },
+  {
+    "slug": "date-difference",
+    "name": "Date Difference Calculator",
+    "description": "Find the time between two dates.",
+    "category": "date-time"
+  },
+  {
+    "slug": "reading-time",
+    "name": "Reading Time Calculator",
+    "description": "Estimate how long text takes to read.",
+    "category": "text-tools"
+  },
+  {
+    "slug": "length-converter",
+    "name": "Length Converter",
+    "description": "Convert common metric and imperial length units.",
+    "category": "converters"
+  },
+  {
+    "slug": "weight-converter",
+    "name": "Weight Converter",
+    "description": "Convert kilograms, grams, pounds and ounces.",
+    "category": "converters"
+  },
+  {
+    "slug": "temperature-converter",
+    "name": "Temperature Converter",
+    "description": "Convert Celsius, Fahrenheit and Kelvin.",
+    "category": "converters"
+  },
+  {
+    "slug": "salary-converter",
+    "name": "Salary Converter",
+    "description": "Convert salary between hourly, weekly, monthly and yearly pay.",
+    "category": "finance"
+  },
+  {
+    "slug": "overtime-calculator",
+    "name": "Overtime Calculator",
+    "description": "Estimate overtime pay from hourly wages and hours worked.",
+    "category": "finance"
+  },
+  {
+    "slug": "pdf-merge",
+    "name": "PDF Merger",
+    "description": "Combine multiple PDF files in your browser.",
+    "category": "pdf-tools"
+  }
+]
