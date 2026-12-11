@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# Replace with your deployed sitemap URL after launch
-# Sitemap: https://YOUR-DOMAIN/sitemap-index.xml
