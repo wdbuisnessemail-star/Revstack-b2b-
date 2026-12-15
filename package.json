@@ -1,0 +1,13 @@
+{
+  "name": "northlyne",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node setup.mjs",
+    "dev": "wrangler pages dev ./public",
+    "deploy": "npm run build && wrangler pages deploy ./public"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
